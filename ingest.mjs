@@ -46,7 +46,7 @@ const statePath = (ctx) => join(ctx?.dataRoot || process.cwd(), STATE_FILE);
 const legacyStatePath = () => resolve(STATE_FILE);
 
 /** Exchange the long-lived refresh token for a short-lived access token. */
-async function getAccessToken({ clientId, clientSecret, refreshToken }, fetchFn = globalThis.fetch) {
+async function getAccessToken({ clientId, clientSecret, refreshToken }, fetchFn) {
   const res = await fetchFn(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
